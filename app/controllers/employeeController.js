@@ -1,3 +1,4 @@
+import sequelize from '../database/database.js'
 import Employee from '../models/employee.js'
 
 const EmployeeController = {
@@ -14,7 +15,16 @@ const EmployeeController = {
         }
     },
     async tryIndex(req, res) {
-        const employees = await Employee.findAll()
+        
+        // const employees = await Employee.findAll()
+        const employees = await sequelize.query(
+            `select
+            employees.name as dolgozónév,
+            positions.name as beosztás from employees 
+            inner join positions
+            on employees.positionId = positions.id`,
+            { type: sequelize.QueryTypes.SELECT}
+        )
         res.status(200)
         res.json({
             success: true,
